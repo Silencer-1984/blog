@@ -19,9 +19,9 @@ const [rssBefore, rssAfter] = t('footer.rss').split('{rss}')
     <span class="inline-flex items-center gap-1">
       {authorBefore}
       <a
-        href="https://guoqi.dev"
+        href="https://github.com/Silencer-1984"
         class="text-accent hover:text-accent-hover dark:text-accent-dark dark:hover:text-accent-dark-hover"
-        >Guoqi Sun</a
+        >Silencer</a
       >
       {authorAfter}
     </span>
@@ -39,7 +39,7 @@ const [rssBefore, rssAfter] = t('footer.rss').split('{rss}')
   <p class="inline-flex items-center gap-1.5">
     {rssBefore}
     <a
-      href="/rss.xml"
+      href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/rss.xml`}
       class="inline-flex items-center gap-1 text-accent hover:text-accent-hover dark:text-accent-dark dark:hover:text-accent-dark-hover"
     >
       <Rss size={16} aria-hidden="true" />

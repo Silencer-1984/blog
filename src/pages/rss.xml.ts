@@ -23,7 +23,8 @@ export async function GET(context: APIContext) {
   return rss({
     title: config.title,
     description: siteDescription(defaultLang),
-    site: context.site,
+    // GitHub Pages 项目站：站点根在 /blog 子路径下
+    site: new URL(import.meta.env.BASE_URL, context.site),
     items: posts.map((post) => {
       const locale = post.id.slice(0, post.id.indexOf('/'))
       return {

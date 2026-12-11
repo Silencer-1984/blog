@@ -15,6 +15,8 @@ syncDefaultLocaleRewrites(defaultLang)
 // https://astro.build/config
 export default defineConfig({
   site: config.url,
+  // GitHub Pages 项目站部署在 /blog 子路径下
+  base: '/blog',
   env: {
     schema: {
       UMAMI_URL: envField.string({

@@ -10,6 +10,7 @@ import SiteHeader from '../components/site/SiteHeader.astro'
 import Umami from '../components/site/Umami.astro'
 import { config } from '../config'
 import { contentPath, localeFromParam } from '../lib/content'
+import { defaultLang } from '../i18n'
 import '../styles/global.css'
 
 interface Props {
@@ -24,7 +25,9 @@ const publicPath = getRelativeLocaleUrl(
   lang,
   contentPath(Astro.url.pathname, lang),
 )
-const canonical = Astro.site ? new URL(publicPath, Astro.site) : undefined
+// 默认语言由 unprefix 插件挂到根路径，canonical 也要去掉 /zh 前缀
+const canonicalPath = Astro.url.pathname.replace(/\/zh(?=\/|$)/, '') || '/'
+const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : undefined
 ---
 
 <!doctype html>

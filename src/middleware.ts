@@ -7,9 +7,19 @@ import { defaultLang, isLocale } from './i18n'
 export const onRequest = defineMiddleware((context, next) => {
   const { pathname } = context.url
   if (pathname.includes('.')) return next()
-  const segment = pathname.split('/').filter(Boolean)[0]
+
+  // 去掉 Astro base 前缀后再判断语言段，避免 /blog/ 被当成语言而反复重写
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '')
+  const relative =
+    base && pathname.startsWith(`${base}/`)
+      ? pathname.slice(base.length) || '/'
+      : pathname
+
+  const segment = relative.split('/').filter(Boolean)[0]
   if (segment && isLocale(segment)) return next()
   const target =
-    pathname === '/' ? `/${defaultLang}/` : `/${defaultLang}${pathname}`
+    relative === '/'
+      ? `${base}/${defaultLang}/`
+      : `${base}/${defaultLang}${relative}`
   return context.rewrite(target)
 })
