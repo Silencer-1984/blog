@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="AI 编程工作流：需求、拆票、实施、复盘四个阶段及其 skill">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="500" fill="#ffffff"/>
+
+  <!-- stage headers -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <text x="160" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">需求设计</text>
+    <text x="160" y="70" text-anchor="middle" font-size="12" fill="#64748b">动手之前把话说准</text>
+
+    <text x="460" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">拆票</text>
+    <text x="460" y="70" text-anchor="middle" font-size="12" fill="#64748b">压成规格，切成薄片</text>
+
+    <text x="760" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">实施</text>
+    <text x="760" y="70" text-anchor="middle" font-size="12" fill="#64748b">验证先行，测试先红</text>
+
+    <text x="1060" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">复盘审核</text>
+    <text x="1060" y="70" text-anchor="middle" font-size="12" fill="#64748b">把纠正变成约束</text>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+    <line x1="284" y1="222" x2="332" y2="222" marker-end="url(#arrow)"/>
+    <line x1="584" y1="222" x2="632" y2="222" marker-end="url(#arrow)"/>
+    <line x1="884" y1="222" x2="932" y2="222" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- boxes -->
+  <g>
+    <!-- stage 1 -->
+    <rect x="40" y="100" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="40" y="160" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="40" y="220" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="40" y="280" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+
+    <!-- stage 2 -->
+    <rect x="340" y="100" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="340" y="160" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+
+    <!-- stage 3 -->
+    <rect x="640" y="100" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="640" y="160" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="640" y="220" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+
+    <!-- stage 4 -->
+    <rect x="940" y="100" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="940" y="160" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="940" y="220" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="940" y="280" width="240" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  </g>
+
+  <!-- skill labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#0f172a" text-anchor="middle">
+    <text x="160" y="127">in-your-own-words</text>
+    <text x="160" y="187">grill-me / grilling</text>
+    <text x="160" y="247">reframe</text>
+    <text x="160" y="307">sharpen</text>
+
+    <text x="460" y="127">to-spec</text>
+    <text x="460" y="187">to-tickets</text>
+
+    <text x="760" y="127">create-verification-skill</text>
+    <text x="760" y="187">tdd</text>
+    <text x="760" y="247">handoff</text>
+
+    <text x="1060" y="127">correct</text>
+    <text x="1060" y="187">retro</text>
+    <text x="1060" y="247">no-prose</text>
+    <text x="1060" y="307" font-size="11.5">improve-codebase-architecture</text>
+  </g>
+
+  <!-- feedback loop -->
+  <path d="M 1060 330 L 1060 372 Q 1060 380 1052 380 L 168 380 Q 160 380 160 372 L 160 334"
+        fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowSoft)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <text x="610" y="406" text-anchor="middle" font-size="12.5" fill="#64748b">把这次的错修进架构、类型、测试里，下一轮从更低的起点开始</text>
+    <text x="610" y="452" text-anchor="middle" font-size="12.5" fill="#94a3b8">每一步都要有客观证据：复述、先失败的测试、取证的验证 skill、消融实验</text>
+  </g>
+</svg>
