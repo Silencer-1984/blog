@@ -1,7 +1,6 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { defaultLang, isLocale, type Locale } from '../i18n'
-import { pageCount } from './pagination'
 
 function isPublished(data: { draft?: boolean }) {
   return import.meta.env.PROD ? data.draft !== true : true
@@ -114,56 +113,12 @@ export async function getCustomPages(locale: Locale) {
     )
 }
 
-function listPage(path: string, prefix: string) {
-  if (!path.startsWith(`${prefix}/page/`)) return
-  const page = Number(path.slice(`${prefix}/page/`.length))
-  if (!Number.isInteger(page) || page < 2) return
-  return page
-}
-
 export async function hasLocalePath(locale: Locale, path: string) {
-  if (
-    path === '' ||
-    path === 'posts' ||
-    path === 'posts/category' ||
-    path === 'posts/tag'
-  ) {
-    return true
-  }
-  const blogPage = listPage(path, 'posts')
-  if (blogPage) {
-    const posts = await getBlogPosts(locale)
-    return blogPage <= pageCount(posts.length)
-  }
-  const categoryPage = /^posts\/category\/(.+)\/page\/(\d+)$/.exec(path)
-  if (categoryPage) {
-    const page = Number(categoryPage[2])
-    const posts = await getPostsByCategory(locale, categoryPage[1])
-    return page >= 2 && page <= pageCount(posts.length)
-  }
-  const tagPage = /^posts\/tag\/(.+)\/page\/(\d+)$/.exec(path)
-  if (tagPage) {
-    const page = Number(tagPage[2])
-    const posts = await getPostsByTag(locale, tagPage[1])
-    return page >= 2 && page <= pageCount(posts.length)
-  }
+  if (path === '' || path === 'posts') return true
   if (path.startsWith('posts/')) {
-    const posts = await getBlogPosts(locale)
-    if (path.startsWith('posts/category/')) {
-      const slug = path.slice('posts/category/'.length)
-      return posts.some(
-        (post) =>
-          post.data.category !== undefined &&
-          taxonomySlug(post.data.category) === slug,
-      )
-    }
-    if (path.startsWith('posts/tag/')) {
-      const slug = path.slice('posts/tag/'.length)
-      return posts.some((post) =>
-        post.data.tags.some((tag) => taxonomySlug(tag) === slug),
-      )
-    }
     const slug = path.slice('posts/'.length)
+    if (slug.startsWith('tag') || slug.startsWith('category')) return false
+    const posts = await getBlogPosts(locale)
     return posts.some((post) => entrySlug(post.id) === slug)
   }
   const pages = await getCustomPages(locale)
@@ -185,13 +140,6 @@ export function contentPath(pathname: string, locale: Locale) {
 export async function localeHref(locale: Locale, path: string) {
   if (await hasLocalePath(locale, path))
     return getRelativeLocaleUrl(locale, path)
-  if (path.startsWith('posts/category')) {
-    return getRelativeLocaleUrl(locale, 'posts/category')
-  }
-  if (path.startsWith('posts/tag')) {
-    return getRelativeLocaleUrl(locale, 'posts/tag')
-  }
-  if (path.startsWith('posts/')) return getRelativeLocaleUrl(locale, 'posts')
   return getRelativeLocaleUrl(locale)
 }
 

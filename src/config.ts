@@ -14,10 +14,11 @@ export const config = {
   url: 'https://silencer-1984.github.io',
   author: 'Silencer',
   blog: {
-    // A positive integer, or 'all' to show every post.
-    perPage: 8,
+    // 首页展示全部文章，不分页
+    perPage: 'all',
   } satisfies { perPage: number | 'all' },
   // 关闭主题手写字体：Xiaolai/Excalifont 在 Mac/移动端显示可爱手写风，统一用系统字体
   handwriting: false,
-  nav: ['home', 'archive', 'tags', 'about'],
+  // 单页站点：无导航项
+  nav: [],
 }

@@ -7,7 +7,10 @@
     "tags": "태그"
   },
   "home": {
-    "empty": "아직 글이 없습니다."
+    "empty": "아직 글이 없습니다.",
+    "filterLabel": "태그로 필터",
+    "filterAll": "전체",
+    "filterEmpty": "이 태그의 글이 아직 없습니다."
   },
   "blog": {
     "description": "Astro Air의 글.",

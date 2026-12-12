@@ -7,7 +7,10 @@
     "tags": "Tags"
   },
   "home": {
-    "empty": "No posts yet."
+    "empty": "No posts yet.",
+    "filterLabel": "Filter by tag",
+    "filterAll": "All",
+    "filterEmpty": "No posts with this tag yet."
   },
   "blog": {
     "description": "Posts from Astro Air.",

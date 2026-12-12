@@ -7,7 +7,10 @@
     "tags": "标签"
   },
   "home": {
-    "empty": "还没有文章。"
+    "empty": "还没有文章。",
+    "filterLabel": "按标签筛选",
+    "filterAll": "全部",
+    "filterEmpty": "这个标签下还没有文章。"
   },
   "blog": {
     "description": "Astro Air 的文章。",

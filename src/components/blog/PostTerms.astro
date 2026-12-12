@@ -8,13 +8,14 @@ interface Props {
 
 const { tags = [] } = Astro.props
 const lang = localeFromParam(Astro.currentLocale)
+const home = getRelativeLocaleUrl(lang)
 ---
 
 {tags.length > 0 && (
   <div class='space-x-3 pb-10 text-sm text-muted dark:text-muted-dark'>
     {tags.map((tag) => (
       <a
-        href={getRelativeLocaleUrl(lang, `posts/tag/${taxonomySlug(tag)}`)}
+        href={`${home}?tag=${encodeURIComponent(taxonomySlug(tag))}`}
         class='inline-block no-underline hover:scale-105'
       >
         #{tag}

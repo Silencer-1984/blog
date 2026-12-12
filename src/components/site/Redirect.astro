@@ -1,0 +1,23 @@
+---
+interface Props {
+  to: string
+}
+
+const { to } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const href = `${base}${to}`
+---
+
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <link rel="canonical" href={href} />
+    <meta name="robots" content="noindex" />
+    <title>跳转中…</title>
+  </head>
+  <body>
+    <p><a href={href}>跳转中…</a></p>
+  </body>
+</html>

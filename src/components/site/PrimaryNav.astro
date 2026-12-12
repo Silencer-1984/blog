@@ -21,7 +21,10 @@ function currentPage(href: string) {
 
 <nav
   aria-label={t('nav.primary')}
-  class="nav-scroll my-8 flex items-center gap-4 text-lg whitespace-nowrap"
+  class:list={[
+    'nav-scroll my-8 flex items-center gap-4 text-lg whitespace-nowrap',
+    links.length === 0 && 'hidden',
+  ]}
 >
   {links.map((link) => (
     <a
