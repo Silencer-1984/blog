@@ -1,5 +1,3 @@
-@import "./handwriting.css";
-
 @font-face {
   font-family: Snell-Black;
   src: url("/fonts/Snell-Black-SF.woff2") format("woff2");
@@ -21,13 +19,12 @@
 }
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-title: Snell-Black, ui-serif, Georgia, "Times New Roman", serif;
-}
-
-html.handwriting {
-  --font-sans: Excalifont, Xiaolai, ui-sans-serif, system-ui, sans-serif;
-  --font-title: Excalifont, Xiaolai, ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-title:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
 }
 
 html:not(:lang(en)) {

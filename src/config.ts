@@ -17,7 +17,7 @@ export const config = {
     // A positive integer, or 'all' to show every post.
     perPage: 8,
   } satisfies { perPage: number | 'all' },
-  // Excalifont for Latin. Xiaolai, slightly larger, for other scripts.
-  handwriting: true,
+  // 关闭主题手写字体：Xiaolai/Excalifont 在 Mac/移动端显示可爱手写风，统一用系统字体
+  handwriting: false,
   nav: ['home', 'archive', 'tags', 'about'],
 }

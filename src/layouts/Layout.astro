@@ -42,15 +42,6 @@ const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : undefined
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <LocaleDetect />
-    {!config.handwriting && (
-      <link
-        rel='preload'
-        href='/fonts/Snell-Black-SF.woff2'
-        as='font'
-        type='font/woff2'
-        crossorigin
-      />
-    )}
     <script is:inline>
       const setTheme = () => {
         let theme = 'light'
